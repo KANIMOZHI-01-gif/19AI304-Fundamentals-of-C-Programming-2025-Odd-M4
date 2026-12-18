@@ -41,7 +41,65 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Function declaration: no parameters and no return value
+void validateDate(void);
+
+int main() {
+    // Call the function
+    validateDate();
+    return 0;
+}
+
+// Function definition
+void validateDate(void) {
+    int day, month, year;
+    int maxDays;
+    int isValid = 1;
+
+    // 1. Input the date inside the function
+    printf("Enter date (DD MM YYYY): ");
+    if (scanf("%d %d %d", &day, &month, &year) != 3) {
+        printf("Invalid input format.\n");
+        return;
+    }
+
+    // 2. Validate year and month ranges
+    if (year < 1 || month < 1 || month > 12 || day < 1) {
+        isValid = 0;
+    } else {
+        // 3. Determine maximum days in the given month
+        if (month == 2) {
+            // Leap year check: divisible by 400, OR divisible by 4 and not 100
+            if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) {
+                maxDays = 29;
+            } else {
+                maxDays = 28;
+            }
+        } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+            maxDays = 30;
+        } else {
+            maxDays = 31;
+        }
+
+        // 4. Validate the day against the month's maximum days
+        if (day > maxDays) {
+            isValid = 0;
+        }
+    }
+
+    // 5. Display the validation result
+    if (isValid) {
+        printf("%02d/%02d/%04d is a VALID date.\n", day, month, year);
+    } else {
+        printf("%02d/%02d/%04d is an INVALID date.\n", day, month, year);
+    }
+}
+
 # Output:
+<img width="1377" height="707" alt="image" src="https://github.com/user-attachments/assets/54b69d87-ad03-43ab-bedd-2346a4dd0cb5" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +147,51 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Function declarations: take two integer parameters and return an integer
+int findMax(int a, int b);
+int findMin(int a, int b);
+
+int main() {
+    int num1, num2, maxVal, minVal;
+
+    // 1. Input two numbers from the user
+    printf("Enter two integers: ");
+    scanf("%d %d", &num1, &num2);
+
+    // 2. Call the functions and store their return values
+    maxVal = findMax(num1, num2);
+    minVal = findMin(num1, num2);
+
+    // 3. Display the results
+    printf("Maximum: %d\n", maxVal);
+    printf("Minimum: %d\n", minVal);
+
+    return 0;
+}
+
+// Function to return the greater of two numbers
+int findMax(int a, int b) {
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+// Function to return the smaller of two numbers
+int findMin(int a, int b) {
+    if (a < b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
 # Output:
+<img width="1281" height="717" alt="image" src="https://github.com/user-attachments/assets/888fdb99-3824-49f7-9d7d-bfb1072db6c8" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +239,54 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+// Function declarations: take a double parameter and return a double
+double celsiusToFahrenheit(double celsius);
+double fahrenheitToCelsius(double fahrenheit);
+
+int main() {
+    int choice;
+    double temp, convertedTemp;
+
+    // 1. Display conversion menu
+    printf("Temperature Converter\n");
+    printf("1. Celsius to Fahrenheit\n");
+    printf("2. Fahrenheit to Celsius\n");
+    printf("Enter your choice (1 or 2): ");
+    scanf("%d", &choice);
+
+    // 2. Process choice and call the corresponding function
+    if (choice == 1) {
+        printf("Enter temperature in Celsius: ");
+        scanf("%lf", &temp);
+        convertedTemp = celsiusToFahrenheit(temp);
+        printf("%.2lf °C = %.2lf °F\n", temp, convertedTemp);
+    } else if (choice == 2) {
+        printf("Enter temperature in Fahrenheit: ");
+        scanf("%lf", &temp);
+        convertedTemp = fahrenheitToCelsius(temp);
+        printf("%.2lf °F = %.2lf °C\n", temp, convertedTemp);
+    } else {
+        printf("Invalid choice. Please enter 1 or 2.\n");
+    }
+
+    return 0;
+}
+
+// Function to convert Celsius to Fahrenheit
+double celsiusToFahrenheit(double celsius) {
+    return (celsius * 9.0 / 5.0) + 32.0;
+}
+
+// Function to convert Fahrenheit to Celsius
+double fahrenheitToCelsius(double fahrenheit) {
+    return (fahrenheit - 32.0) * 5.0 / 9.0;
+}
+
 # Output:
+<img width="1275" height="702" alt="image" src="https://github.com/user-attachments/assets/1688db6a-0cee-48ec-ab3e-49f0a2b171aa" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +334,74 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+// Function declaration: takes dimensions and the 2D array, returns nothing
+void spiralPrint(int rows, int cols, int arr[50][50]);
+
+int main() {
+    int rows, cols;
+    int matrix[50][50];
+
+    // 1. Input matrix dimensions
+    printf("Enter number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+
+    // 2. Input matrix elements
+    printf("Enter the elements of the matrix:\n");
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    // 3. Call the user-defined function to print in spiral order
+    printf("Spiral Order: ");
+    spiralPrint(rows, cols, matrix);
+
+    return 0;
+}
+
+// Function definition: traverses and prints the 2D array in clockwise spiral order
+void spiralPrint(int rows, int cols, int arr[50][50]) {
+    int top = 0, bottom = rows - 1;
+    int left = 0, right = cols - 1;
+
+    while (top <= bottom && left <= right) {
+        // 1. Traverse the top row from left to right
+        for (int i = left; i <= right; i++) {
+            printf("%d ", arr[top][i]);
+        }
+        top++; // Move the top boundary down
+
+        // 2. Traverse the rightmost column from top to bottom
+        for (int i = top; i <= bottom; i++) {
+            printf("%d ", arr[i][right]);
+        }
+        right--; // Move the right boundary left
+
+        // 3. Traverse the bottom row from right to left (if a row remains)
+        if (top <= bottom) {
+            for (int i = right; i >= left; i--) {
+                printf("%d ", arr[bottom][i]);
+            }
+            bottom--; // Move the bottom boundary up
+        }
+
+        // 4. Traverse the leftmost column from bottom to top (if a column remains)
+        if (left <= right) {
+            for (int i = bottom; i >= top; i--) {
+                printf("%d ", arr[i][left]);
+            }
+            left++; // Move the left boundary right
+        }
+    }
+    printf("\n");
+}
+
 # Output:
+<img width="1342" height="761" alt="image" src="https://github.com/user-attachments/assets/e2bc2486-d746-4493-b50f-93fa4b0a4929" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +436,52 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+// Function declaration: parameterized void function
+void convertFirstCLastC(char str[]);
+
+int main() {
+    char str[200];
+
+    // 1. Input the string
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Remove the trailing newline character added by fgets
+    str[strcspn(str, "\n")] = '\0';
+
+    // 2. Call the user-defined function to modify the string in place
+    convertFirstCLastC(str);
+
+    // 3. Display the modified string
+    printf("Converted string: %s\n", str);
+
+    return 0;
+}
+
+// Function definition: capitalizes the first and last letter of each word
+void convertFirstCLastC(char str[]) {
+    int length = strlen(str);
+
+    for (int i = 0; i < length; i++) {
+        // Check if current character is the first letter of a word
+        if (i == 0 || str[i - 1] == ' ') {
+            str[i] = toupper((unsigned char)str[i]);
+        }
+
+        // Check if current character is the last letter of a word
+        if (i == length - 1 || str[i + 1] == ' ') {
+            str[i] = toupper((unsigned char)str[i]);
+        }
+    }
+}
+
 # Output:
+<img width="1405" height="751" alt="image" src="https://github.com/user-attachments/assets/588c5d93-507d-4616-821f-08d6a8dd0438" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
